@@ -1,0 +1,36 @@
+\documentclass[12pt,a4paper]{article}
+
+% 加载样式包
+\usepackage{industry-report}
+
+% 加载个人信息配置
+\input{config-industry.tex}
+
+\begin{document}
+
+% 封面页
+\input{cover-industry.tex}
+
+% 正文开始
+\setcounter{page}{1}
+
+% 摘要
+\input{content/01-abstract.tex}
+
+% 行业概况
+\input{content/02-industry-overview.tex}
+
+% 政策环境
+\input{content/03-policy-environment.tex}
+
+% 市场趋势
+\input{content/04-market-trends.tex}
+
+% 人才需求
+\input{content/05-talent-demand.tex}
+
+% 结论
+\input{content/06-conclusion.tex}
+
+\end{document}
+

@@ -1,0 +1,107 @@
+% 行业发展状况调研报告样式文件
+% industry-report.sty
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{industry-report}[2025/10/05 Industry Report Style]
+
+% 页面设置
+\RequirePackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+
+% 中文支持
+\RequirePackage{xeCJK}
+\RequirePackage{fontspec}
+
+% 字体设置（兼容macOS和Windows）
+\setCJKmainfont{Songti SC}[
+    BoldFont=Heiti SC,
+    ItalicFont=Kaiti SC,
+    BoldItalicFont=Heiti SC
+]  % 正文宋体
+\setCJKsansfont{Heiti SC}  % 黑体
+\setCJKmonofont{STFangsong}  % 仿宋
+
+% 定义方正小标宋简字体（使用相对路径）
+\newfontfamily\fzxbsj[
+    Path=方正小标宋简/,
+    Extension=.TTF
+]{方正小标宋简}
+
+% 英文字体
+\setmainfont{Times New Roman}
+\newfontfamily\timesnewroman{Times New Roman}
+
+% 行距设置
+\RequirePackage{setspace}
+\setstretch{1.5}
+
+% 段落设置
+\RequirePackage{parskip}
+\setlength{\parskip}{6pt}
+
+% 首行缩进设置（中文排版标准：2个字符）
+\RequirePackage{indentfirst}
+\setlength{\parindent}{2em}
+
+% 页眉页脚
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\thepage}
+
+% 标题格式设置
+\RequirePackage{titlesec}
+\titleformat{\section}{\fzxbsj\sanhao}{\thesection}{1em}{}
+\titleformat{\subsection}{\xiaosan}{{\timesnewroman\mdseries\thesubsection}}{1em}{\sffamily\bfseries}
+\titlespacing*{\section}{0pt}{12pt}{12pt}
+\titlespacing*{\subsection}{0pt}{12pt}{12pt}
+
+% 字号命令
+\newcommand{\chuhao}{\fontsize{42pt}{\baselineskip}\selectfont}
+\newcommand{\xiaochu}{\fontsize{36pt}{\baselineskip}\selectfont}
+\newcommand{\yihao}{\fontsize{26pt}{\baselineskip}\selectfont}
+\newcommand{\xiaoyi}{\fontsize{24pt}{\baselineskip}\selectfont}
+\newcommand{\erhao}{\fontsize{22pt}{\baselineskip}\selectfont}
+\newcommand{\xiaoer}{\fontsize{18pt}{\baselineskip}\selectfont}
+\newcommand{\sanhao}{\fontsize{16pt}{\baselineskip}\selectfont}
+\newcommand{\xiaosan}{\fontsize{15pt}{\baselineskip}\selectfont}
+\newcommand{\sihao}{\fontsize{14pt}{\baselineskip}\selectfont}
+\newcommand{\xiaosi}{\fontsize{12pt}{\baselineskip}\selectfont}
+\newcommand{\wuhao}{\fontsize{10.5pt}{\baselineskip}\selectfont}
+\newcommand{\xiaowu}{\fontsize{9pt}{\baselineskip}\selectfont}
+
+% 目录设置
+\RequirePackage{tocloft}
+
+% 图表支持
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+% 超链接
+\RequirePackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black
+}
+
+% 列表环境
+\RequirePackage{enumitem}
+
+% 表格支持
+\RequirePackage{tabularx}
+\RequirePackage{booktabs}
+\RequirePackage{longtable}
+\RequirePackage{array}
+
+% 颜色
+\RequirePackage{xcolor}
+
+% 参考文献（如需要）
+\RequirePackage{cite}
+
+\endinput
+
